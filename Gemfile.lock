@@ -159,7 +159,7 @@ GEM
       activerecord (>= 6.0.0)
       activesupport (>= 6.0.0)
     ast (2.4.2)
-    avo (4.5.2)
+    avo (4.5.4)
       actionview (>= 6.1)
       active_link_to
       activerecord (>= 6.1)
