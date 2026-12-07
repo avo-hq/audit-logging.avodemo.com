@@ -1,7 +1,9 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.2.1", ">= 7.2.1.1"
+gem "rails", "~> 8.1.4"
+# json 3 reads a JSON column that repeats a key as nil, and older Avo 4 releases could write those.
+gem "json", "< 3"
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
 # Use sqlite3 as the database for Active Record
@@ -46,6 +48,7 @@ group :development, :test do
 end
 
 group :development do
+  gem "annotaterb"
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
@@ -79,7 +82,7 @@ end
 gem "ransack"
 # avo-mcp_server allows mcp ~> 1.1, but its handle_json override rejects the auth_info: newer mcp passes.
 gem "mcp", "~> 1.5.0"
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 # Rails' own words (dates, "3 days ago", plural rules) in the languages the panel's switcher offers.
 gem "rails-i18n"
 gem "tailwindcss-rails", "~> 4.0"
@@ -88,7 +91,6 @@ gem "chartkick"
 gem "progressbar", "~> 1.13"
 gem "factory_bot_rails", "~> 6.2"
 gem "faker", "~> 3.1", ">= 3.1.1"
-gem "annotate", "~> 3.2"
 gem "pretender", "~> 0.5.0"
 
 
