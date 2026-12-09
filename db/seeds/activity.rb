@@ -2,6 +2,10 @@
 # requests to the panel, the MCP server, the REST API and the AI chat, and from a job, a rake task, the console
 # and a sign-up page. Only the timestamps are moved afterwards, to spread the entries over the last 60 days.
 require "warden/test/helpers"
+# The integration session loads ActiveSupport::TestCase, which nests ExecutionContext as in a test. No test wraps
+# the seed, so each request pops an empty stack, and a job run between requests raises on the nil left behind.
+require "action_dispatch/testing/integration"
+ActiveSupport::ExecutionContext.nestable = false
 
 module ActivitySeed
   extend Warden::Test::Helpers
@@ -12,6 +16,9 @@ module ActivitySeed
   PROBLEMS = []
 
   def run
+    # Rails 8 draws routes on the first request, and Devise sets up Warden's session serializer only then, so the
+    # first login_as was stored without it and every request of that author failed. Draw them before signing in.
+    Rails.application.reload_routes!
     Warden.test_mode!
     ActionController::Base.allow_forgery_protection = false
     # The chat's response job and its titler run as part of the request that starts them.
