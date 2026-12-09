@@ -2,6 +2,8 @@
 Avo.configure do |config|
   ## == Routing ==
   config.root_path = "/avo"
+  # The demo is about the audit log, so a visitor lands on it.
+  config.home_path = "#{config.root_path}/resources/avo_activities"
 
   ## == Licensing ==
   config.license_key = ENV["AVO_LICENSE_KEY"]
