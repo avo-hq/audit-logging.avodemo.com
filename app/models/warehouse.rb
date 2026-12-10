@@ -12,5 +12,3 @@ class Warehouse < ApplicationRecord
     update!(inventory_value_cents: products.sum("price_cents * quantity"))
   end
 end
-
-

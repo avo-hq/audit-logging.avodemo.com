@@ -20,5 +20,3 @@ class AddInventoryValueCentsToWarehouses < ActiveRecord::Migration[7.2]
     remove_column :warehouses, :inventory_value_currency
   end
 end
-
-

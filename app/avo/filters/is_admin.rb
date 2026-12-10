@@ -16,7 +16,7 @@ class Avo::Filters::IsAdmin < Avo::Filters::MultipleSelectFilter
   def options
     {
       admins: "Admins",
-      non_admins: "Non admins",
+      non_admins: "Non admins"
     }
   end
 

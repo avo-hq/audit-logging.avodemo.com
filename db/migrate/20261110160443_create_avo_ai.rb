@@ -187,7 +187,6 @@ class CreateAvoAi < ActiveRecord::Migration[7.2]
       t.json :meta
 
       t.timestamps
-
     end
 
     # Note what is GONE compared to the 1.x schema: the token/cost columns and the per-message

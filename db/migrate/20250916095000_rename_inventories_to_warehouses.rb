@@ -15,4 +15,3 @@ class RenameInventoriesToWarehouses < ActiveRecord::Migration[7.2]
     add_foreign_key :products, :warehouses
   end
 end
-

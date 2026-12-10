@@ -2,5 +2,3 @@
 # More information on https://docs.avohq.io/3.0/controllers.html
 class Avo::WarehousesController < Avo::ResourcesController
 end
-
-

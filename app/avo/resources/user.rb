@@ -31,14 +31,14 @@ class Avo::Resources::User < Avo::BaseResource
         field :last_name, as: :text, hide_on: :index
         field :email, as: :text, link_to_record: true
       end
-      
+
       if Avo::AuditLogging.configuration.enabled?
         sidebar do
           tool Avo::ResourceTools::Timeline
         end
       end
     end
-    
+
     field :products, as: :has_many
 
     if Avo::AuditLogging.configuration.enabled?
