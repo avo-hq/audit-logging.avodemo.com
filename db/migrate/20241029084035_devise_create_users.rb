@@ -6,7 +6,7 @@ class DeviseCreateUsers < ActiveRecord::Migration[7.2]
       t.string :first_name
       t.string :last_name
       t.json :roles
-      
+
       ## Database authenticatable
       t.string :email,              null: false, default: ""
       t.string :encrypted_password, null: false, default: ""

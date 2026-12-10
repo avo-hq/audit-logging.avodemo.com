@@ -3,5 +3,3 @@ class RenameWarehousesTotalValueToInventoryValue < ActiveRecord::Migration[7.2]
     rename_column :warehouses, :total_value, :inventory_value
   end
 end
-
-

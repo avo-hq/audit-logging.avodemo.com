@@ -15,5 +15,3 @@ class AddPriceCentsToProducts < ActiveRecord::Migration[7.2]
     remove_column :products, :price_currency
   end
 end
-
-
