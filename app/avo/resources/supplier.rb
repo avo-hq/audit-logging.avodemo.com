@@ -5,8 +5,8 @@ class Avo::Resources::Supplier < Avo::BaseResource
 
   self.search = {query: -> { query.where("name LIKE ?", "%#{params[:q]}%") }}
 
-  self.default_sort_column = :position
-  self.default_sort_direction = :asc
+  # Not default_sort_column: Avo skips it for a column with no field, and position has none.
+  self.index_query = -> { query.order(:position) }
   self.ordering = {
     visible_on: :index,
     display_inline: true,
