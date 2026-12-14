@@ -1,6 +1,8 @@
 class Avo::Resources::Warehouse < Avo::BaseResource
+  # outside_avo off: a restock's entry lists the warehouse it revalues as an impacted record, as the tour shows.
   self.audit_logging = {
-    activity: true
+    activity: true,
+    outside_avo: false
   }
 
   self.search = {query: -> { query.where("name LIKE ?", "%#{params[:q]}%") }}

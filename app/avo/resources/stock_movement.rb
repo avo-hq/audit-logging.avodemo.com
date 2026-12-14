@@ -1,6 +1,8 @@
 class Avo::Resources::StockMovement < Avo::BaseResource
+  # outside_avo off: a restock's entry lists the movement it writes as an impacted record, as the tour shows.
   self.audit_logging = {
-    activity: true
+    activity: true,
+    outside_avo: false
   }
 
   def fields
